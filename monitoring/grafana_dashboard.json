@@ -1,0 +1,358 @@
+{
+  "panels": [
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2
+          },
+          "unit": "\u00b5s"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Budget"
+            },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "dash": [
+                    10,
+                    5
+                  ],
+                  "fill": "dash"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "expr": "tank_tick_duration_us_avg{job=\"tank-game-server\"}",
+          "legendFormat": "avg",
+          "refId": "A"
+        },
+        {
+          "expr": "tank_tick_duration_us_max{job=\"tank-game-server\"}",
+          "legendFormat": "max (worst tick)",
+          "refId": "B"
+        },
+        {
+          "expr": "vector(16667)",
+          "legendFormat": "Budget 16667\u00b5s",
+          "refId": "C"
+        }
+      ],
+      "title": "Budget Line (tick avg / max / 16.6ms)",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 10
+              },
+              {
+                "color": "red",
+                "value": 20
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 8
+      },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "tank_active_matches{job=\"tank-game-server\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "Active Matches",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "max": 120,
+          "min": 0,
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 60
+              },
+              {
+                "color": "orange",
+                "value": 85
+              },
+              {
+                "color": "red",
+                "value": 100
+              }
+            ]
+          },
+          "unit": "percent"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 8
+      },
+      "id": 3,
+      "targets": [
+        {
+          "expr": "tank_tick_duration_us_p99{job=\"tank-game-server\"} / 16667 * 100",
+          "refId": "A"
+        }
+      ],
+      "title": "Budget Usage %",
+      "type": "gauge"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 8000
+              },
+              {
+                "color": "red",
+                "value": 14000
+              }
+            ]
+          },
+          "unit": "\u00b5s"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 8
+      },
+      "id": 4,
+      "targets": [
+        {
+          "expr": "tank_tick_duration_us_avg{job=\"tank-game-server\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "Tick Avg \u00b5s",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 8
+      },
+      "id": 5,
+      "targets": [
+        {
+          "expr": "increase(tank_tick_overruns_total{job=\"tank-game-server\"}[$__rate_interval])",
+          "refId": "A"
+        }
+      ],
+      "title": "Overruns",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 1
+          },
+          "unit": "\u00b5s"
+        }
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 12
+      },
+      "id": 6,
+      "targets": [
+        {
+          "expr": "max by(match_id)(game_task_physics_us{job=\"tank-game-server\"})",
+          "legendFormat": "physics {{match_id}}",
+          "refId": "A"
+        },
+        {
+          "expr": "max by(match_id)(game_task_snap_us{job=\"tank-game-server\"})",
+          "legendFormat": "snap {{match_id}}",
+          "refId": "B"
+        },
+        {
+          "expr": "max by(match_id)(game_task_bullet_us{job=\"tank-game-server\"})",
+          "legendFormat": "bullet {{match_id}}",
+          "refId": "C"
+        }
+      ],
+      "title": "Frame Time Breakdown per Match \u2014 bullet / physics / snap (\u00b5s/tick)",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "max": 16667,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 8000
+              },
+              {
+                "color": "red",
+                "value": 14000
+              }
+            ]
+          },
+          "unit": "\u00b5s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 21
+      },
+      "id": 7,
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by(match_id)(game_task_bullet_us{job=\"tank-game-server\",match_id=~\"3[0-9]+\"}) + max by(match_id)(game_task_physics_us{job=\"tank-game-server\",match_id=~\"3[0-9]+\"}) + max by(match_id)(game_task_snap_us{job=\"tank-game-server\",match_id=~\"3[0-9]+\"})",
+          "legendFormat": "match {{match_id}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Staircase GPC \u2014 Total Cost per Match (bullet+physics+snap \u00b5s)",
+      "type": "bargauge"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "\u00b5s"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 29
+      },
+      "id": 8,
+      "targets": [
+        {
+          "expr": "game_task_bullet_us_avg{job=\"tank-game-server\"}",
+          "legendFormat": "bullet",
+          "refId": "A"
+        },
+        {
+          "expr": "game_task_physics_us_avg{job=\"tank-game-server\"}",
+          "legendFormat": "physics",
+          "refId": "B"
+        },
+        {
+          "expr": "game_task_snap_us_avg{job=\"tank-game-server\"}",
+          "legendFormat": "snap",
+          "refId": "C"
+        }
+      ],
+      "title": "Avg Frame Time Breakdown (all matches) \u2014 bullet / physics / snap",
+      "type": "barchart"
+    }
+  ],
+  "refresh": "15s",
+  "tags": [
+    "tank",
+    "cpp",
+    "benchmark"
+  ],
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "title": "Dashboard 1 \u2014 C++ Game Server",
+  "uid": "cpp-game-server"
+}
